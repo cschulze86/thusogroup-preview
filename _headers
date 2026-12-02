@@ -1,0 +1,13 @@
+# Response headers for every page and file (Cloudflare Pages format).
+# These do not apply to /api/*, which is a Pages Function: see functions/api/_middleware.js.
+#
+# Content-Security-Policy-Report-Only is a trial (2026-11-26): it blocks nothing and only
+# logs breaches in the visitor's browser console. Before enforcing it, deal with the inline
+# script Cloudflare's bot check injects into every page (it breaches script-src), and
+# keep inline event handlers (onclick=, onsubmit=) out of the pages.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  ! Access-Control-Allow-Origin
